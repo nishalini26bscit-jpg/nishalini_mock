@@ -14,12 +14,14 @@ class _CheckInScreenState extends State<CheckInScreen> {
   final _nameController = TextEditingController();
   final _ageController = TextEditingController();
   final _phoneController = TextEditingController();
+  final _locationController = TextEditingController();
   final _emergencyContactController = TextEditingController();
   final _bedController = TextEditingController();
   final _notesController = TextEditingController();
 
   String _selectedZone = 'Family Zone A';
   int _partySize = 1;
+  DateTime _checkInDateTime = DateTime.now();
   final Set<String> _selectedNeeds = {};
 
   static const List<String> _zones = [
@@ -42,10 +44,46 @@ class _CheckInScreenState extends State<CheckInScreen> {
     _nameController.dispose();
     _ageController.dispose();
     _phoneController.dispose();
+    _locationController.dispose();
     _emergencyContactController.dispose();
     _bedController.dispose();
     _notesController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickDateTime() async {
+    final pickedDate = await showDatePicker(
+      context: context,
+      initialDate: _checkInDateTime,
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2035),
+    );
+    if (pickedDate == null || !mounted) return;
+
+    final pickedTime = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(_checkInDateTime),
+    );
+    if (pickedTime == null || !mounted) return;
+
+    setState(() {
+      _checkInDateTime = DateTime(
+        pickedDate.year,
+        pickedDate.month,
+        pickedDate.day,
+        pickedTime.hour,
+        pickedTime.minute,
+      );
+    });
+  }
+
+  String _formatDateTime(DateTime dt) {
+    final y = dt.year.toString().padLeft(4, '0');
+    final m = dt.month.toString().padLeft(2, '0');
+    final d = dt.day.toString().padLeft(2, '0');
+    final h = dt.hour.toString().padLeft(2, '0');
+    final min = dt.minute.toString().padLeft(2, '0');
+    return '$y-$m-$d  $h:$min';
   }
 
   void _submitCheckIn() {
@@ -145,7 +183,7 @@ class _CheckInScreenState extends State<CheckInScreen> {
                             ? 'Enter valid phone'
                             : null,
                         decoration: InputDecoration(
-                          labelText: 'Phone Number *',
+                          labelText: 'Contact Number *',
                           hintText: '555-0148',
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -154,6 +192,45 @@ class _CheckInScreenState extends State<CheckInScreen> {
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: 14),
+                TextFormField(
+                  controller: _locationController,
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? 'Location is required'
+                      : null,
+                  decoration: InputDecoration(
+                    labelText: 'Location / Origin *',
+                    hintText: 'e.g. Oakridge District',
+                    prefixIcon: const Icon(Icons.location_on_outlined),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                InkWell(
+                  onTap: _pickDateTime,
+                  borderRadius: BorderRadius.circular(12),
+                  child: InputDecorator(
+                    decoration: InputDecoration(
+                      labelText: 'Check-In Date & Time',
+                      prefixIcon: const Icon(Icons.event_available_outlined),
+                      suffixIcon: const Icon(Icons.edit_calendar_outlined),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Text(
+                      _formatDateTime(_checkInDateTime),
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 14),
                 TextFormField(

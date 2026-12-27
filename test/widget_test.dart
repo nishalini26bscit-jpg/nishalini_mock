@@ -62,12 +62,15 @@ void main() {
     expect(find.text('Emergency Check-In'), findsOneWidget);
     expect(find.text('Personal Information'), findsOneWidget);
     expect(find.text('Shelter Assignment'), findsOneWidget);
+    expect(find.text('Location / Origin *'), findsOneWidget);
+    expect(find.text('Check-In Date & Time'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Complete Check-In'));
     await tester.tap(find.text('Complete Check-In'));
     await tester.pumpAndSettle();
 
     expect(find.text('Full name is required'), findsOneWidget);
+    expect(find.text('Location is required'), findsOneWidget);
     expect(find.text('Bed ID required'), findsOneWidget);
   });
 }

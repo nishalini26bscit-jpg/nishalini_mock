@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 import 'check_in_screen.dart';
 import 'check_out_screen.dart';
+import 'current_status_screen.dart';
 import 'history_screen.dart';
 
 class CheckInRecord {
@@ -218,9 +219,15 @@ class DashboardScreen extends StatelessWidget {
                 Expanded(
                   child: _QuickAccessCard(
                     icon: Icons.groups_rounded,
-                    label: 'Residents',
+                    label: 'Status',
                     color: AppTheme.safeTeal,
-                    onTap: () => _showActionMessage(context, 'Residents'),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const CurrentStatusScreen(),
+                        ),
+                      );
+                    },
                   ),
                 ),
                 const SizedBox(width: 12),

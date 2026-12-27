@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shelter_log/main.dart';
 import 'package:shelter_log/screens/check_in_screen.dart';
 import 'package:shelter_log/screens/check_out_screen.dart';
+import 'package:shelter_log/screens/current_status_screen.dart';
 import 'package:shelter_log/screens/dashboard_screen.dart';
 import 'package:shelter_log/screens/history_screen.dart';
 import 'package:shelter_log/screens/login_screen.dart';
@@ -184,5 +185,19 @@ void main() {
 
     expect(find.text('David Kim'), findsOneWidget);
     expect(find.text('Maria Gonzalez'), findsNothing);
+  });
+
+  testWidgets('CurrentStatusScreen displays active, completed, and pending tabs', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: CurrentStatusScreen()));
+
+    expect(find.text('Current Status'), findsOneWidget);
+    expect(find.text('Active (2)'), findsOneWidget);
+    expect(find.text('Completed (2)'), findsOneWidget);
+    expect(find.text('Pending (2)'), findsOneWidget);
+    expect(find.text('Maria Gonzalez'), findsOneWidget);
+
+    await tester.tap(find.text('Pending (2)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Priya Patel'), findsOneWidget);
   });
 }

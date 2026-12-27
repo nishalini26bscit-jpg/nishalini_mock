@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shelter_log/main.dart';
 import 'package:shelter_log/screens/login_screen.dart';
+import 'package:shelter_log/screens/register_screen.dart';
 
 void main() {
   testWidgets('Welcome screen renders ShelterLog branding', (WidgetTester tester) async {
@@ -29,5 +30,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Passwords do not match'), findsOneWidget);
+  });
+
+  testWidgets('Register screen validates name, email, password, and confirm password', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: RegisterScreen()));
+
+    await tester.tap(find.text('Create Account'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Full name is required'), findsOneWidget);
+    expect(find.text('Email is required'), findsOneWidget);
+    expect(find.text('Password is required'), findsOneWidget);
+    expect(find.text('Please confirm your password'), findsOneWidget);
   });
 }

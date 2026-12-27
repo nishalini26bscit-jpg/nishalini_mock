@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -218,6 +219,17 @@ class _LoginScreenState extends State<LoginScreen> {
                   onPressed: _isSubmitting ? null : _handleSubmit,
                   icon: const Icon(Icons.login_rounded),
                   label: const Text('Sign In'),
+                ),
+                const SizedBox(height: 14),
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const RegisterScreen(),
+                      ),
+                    );
+                  },
+                  child: const Text('Need an account? Register'),
                 ),
               ],
             ),

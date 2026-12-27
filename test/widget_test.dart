@@ -129,4 +129,18 @@ void main() {
     expect(find.text('Maria Gonzalez'), findsOneWidget);
     expect(find.text('A-12'), findsOneWidget);
   });
+
+  testWidgets('HistoryScreen deletes a record after confirmation', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: HistoryScreen()));
+
+    expect(find.text('Maria Gonzalez'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.delete_outline).first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Delete Record?'), findsOneWidget);
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Maria Gonzalez'), findsNothing);
+  });
 }

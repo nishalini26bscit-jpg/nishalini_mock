@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
+import 'dashboard_screen.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -77,6 +78,11 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
     setState(() => _isSubmitting = false);
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => const DashboardScreen(),
+      ),
+    );
   }
 
   @override

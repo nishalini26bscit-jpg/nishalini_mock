@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shelter_log/main.dart';
+import 'package:shelter_log/screens/dashboard_screen.dart';
 import 'package:shelter_log/screens/login_screen.dart';
 import 'package:shelter_log/screens/register_screen.dart';
 
@@ -42,5 +43,15 @@ void main() {
     expect(find.text('Email is required'), findsOneWidget);
     expect(find.text('Password is required'), findsOneWidget);
     expect(find.text('Please confirm your password'), findsOneWidget);
+  });
+
+  testWidgets('Dashboard screen displays shelter status, quick access, and check-in records', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: DashboardScreen()));
+
+    expect(find.text('ShelterLog Dashboard'), findsOneWidget);
+    expect(find.text('Shelter Status'), findsOneWidget);
+    expect(find.text('Quick Access'), findsOneWidget);
+    expect(find.text('Recent Check-In Records'), findsOneWidget);
+    expect(find.text('Maria Gonzalez'), findsOneWidget);
   });
 }

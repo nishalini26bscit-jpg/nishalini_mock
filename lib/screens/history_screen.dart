@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
+import 'check_in_screen.dart';
 import 'dashboard_screen.dart';
 
 class HistoryScreen extends StatefulWidget {
@@ -71,15 +72,39 @@ class _HistoryScreenState extends State<HistoryScreen> {
     ),
   ];
 
+  late List<CheckInRecord> _records;
+
+  @override
+  void initState() {
+    super.initState();
+    _records = List<CheckInRecord>.from(_savedRecords);
+  }
+
   @override
   void dispose() {
     _searchController.dispose();
     super.dispose();
   }
 
+  Future<void> _editRecord(CheckInRecord record) async {
+    final updated = await Navigator.of(context).push<CheckInRecord>(
+      MaterialPageRoute<CheckInRecord>(
+        builder: (_) => CheckInScreen(existingRecord: record),
+      ),
+    );
+    if (updated != null && mounted) {
+      final index = _records.indexOf(record);
+      if (index != -1) {
+        setState(() {
+          _records[index] = updated;
+        });
+      }
+    }
+  }
+
   List<CheckInRecord> get _filteredRecords {
     final query = _searchController.text.trim().toLowerCase();
-    return _savedRecords.where((record) {
+    return _records.where((record) {
       final matchesStatus =
           _selectedStatus == 'All' || record.status == _selectedStatus;
       final matchesQuery = query.isEmpty ||
@@ -182,6 +207,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         return Card(
                           margin: const EdgeInsets.only(bottom: 10),
                           child: ListTile(
+                            onTap: () => _editRecord(record),
                             contentPadding: const EdgeInsets.symmetric(
                               horizontal: 16,
                               vertical: 8,

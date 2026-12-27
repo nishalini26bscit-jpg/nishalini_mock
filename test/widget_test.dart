@@ -109,4 +109,24 @@ void main() {
     expect(find.text('David Kim'), findsOneWidget);
     expect(find.text('Maria Gonzalez'), findsNothing);
   });
+
+  testWidgets('CheckInScreen supports editing an existing record', (WidgetTester tester) async {
+    const existing = CheckInRecord(
+      name: 'Maria Gonzalez',
+      zone: 'Family Zone A',
+      bed: 'A-12',
+      partySize: 3,
+      timeAgo: 'Today, 4:15 PM',
+      status: 'Checked In',
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(home: CheckInScreen(existingRecord: existing)),
+    );
+
+    expect(find.text('Edit Check-In Record'), findsOneWidget);
+    expect(find.text('Update Record'), findsOneWidget);
+    expect(find.text('Maria Gonzalez'), findsOneWidget);
+    expect(find.text('A-12'), findsOneWidget);
+  });
 }

@@ -3,7 +3,9 @@ import '../theme/app_theme.dart';
 import 'dashboard_screen.dart';
 
 class CheckInScreen extends StatefulWidget {
-  const CheckInScreen({super.key});
+  final CheckInRecord? existingRecord;
+
+  const CheckInScreen({super.key, this.existingRecord});
 
   @override
   State<CheckInScreen> createState() => _CheckInScreenState();
@@ -27,6 +29,25 @@ class _CheckInScreenState extends State<CheckInScreen> {
   int _partySize = 1;
   DateTime _checkInDateTime = DateTime.now();
   final Set<String> _selectedNeeds = {};
+
+  bool get _isEditing => widget.existingRecord != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final existing = widget.existingRecord;
+    if (existing != null) {
+      _nameController.text = existing.name;
+      _bedController.text = existing.bed;
+      _partySize = existing.partySize;
+      if (_zones.contains(existing.zone)) {
+        _selectedZone = existing.zone;
+      }
+      if (existing.status == 'Medical') {
+        _selectedNeeds.add('Medical Attention');
+      }
+    }
+  }
 
   static const List<String> _zones = [
     'Family Zone A',
@@ -130,7 +151,7 @@ class _CheckInScreenState extends State<CheckInScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Emergency Check-In'),
+        title: Text(_isEditing ? 'Edit Check-In Record' : 'Emergency Check-In'),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -476,7 +497,7 @@ class _CheckInScreenState extends State<CheckInScreen> {
                 ElevatedButton.icon(
                   onPressed: _submitCheckIn,
                   icon: const Icon(Icons.check_circle_outline_rounded),
-                  label: const Text('Complete Check-In'),
+                  label: Text(_isEditing ? 'Update Record' : 'Complete Check-In'),
                 ),
               ],
             ),

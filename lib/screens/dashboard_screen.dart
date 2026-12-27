@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import '../models/activity_log_entry.dart';
 import '../services/shelter_repository.dart';
 import '../theme/app_theme.dart';
+import '../utils/formatters.dart';
 import '../widgets/capacity_widgets.dart';
 import '../widgets/emergency_alert_banner.dart';
 import '../widgets/summary_stat_card.dart';
@@ -115,7 +117,81 @@ class DashboardScreen extends StatelessWidget {
             ),
           ],
         ),
+        const SizedBox(height: 20),
+        const Text(
+          'Recent Activity',
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
+        const SizedBox(height: 10),
+        if (repository.recentActivity.isEmpty)
+          const Card(
+            child: Padding(
+              padding: EdgeInsets.all(16),
+              child: Text(
+                'No activity recorded yet. Tap "Check In" to log your first resident.',
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
+            ),
+          )
+        else
+          Card(
+            child: ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: repository.recentActivity.take(8).length,
+              separatorBuilder: (_, __) => const Divider(height: 1),
+              itemBuilder: (context, index) {
+                final entry = repository.recentActivity[index];
+                return ListTile(
+                  dense: true,
+                  leading: Icon(
+                    _iconForActivity(entry.type),
+                    size: 20,
+                    color: _colorForActivity(entry.type),
+                  ),
+                  title: Text(
+                    entry.message,
+                    style: const TextStyle(fontSize: 13),
+                  ),
+                  subtitle: Text(
+                    Formatters.formatDateTime(entry.timestamp),
+                    style: const TextStyle(fontSize: 11),
+                  ),
+                );
+              },
+            ),
+          ),
       ],
     );
+  }
+
+  IconData _iconForActivity(ActivityType type) {
+    switch (type) {
+      case ActivityType.checkIn:
+        return Icons.login_rounded;
+      case ActivityType.checkOut:
+        return Icons.logout_rounded;
+      case ActivityType.update:
+        return Icons.edit_note_rounded;
+      case ActivityType.settingsChanged:
+        return Icons.settings_outlined;
+    }
+  }
+
+  Color _colorForActivity(ActivityType type) {
+    switch (type) {
+      case ActivityType.checkIn:
+        return AppColors.success;
+      case ActivityType.checkOut:
+        return AppColors.primary;
+      case ActivityType.update:
+        return AppColors.accent;
+      case ActivityType.settingsChanged:
+        return AppColors.secondary;
+    }
   }
 }

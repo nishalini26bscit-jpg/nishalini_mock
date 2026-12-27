@@ -101,7 +101,7 @@ void main() {
 
     expect(find.text('Check-In History'), findsOneWidget);
     expect(find.text('Maria Gonzalez'), findsOneWidget);
-    expect(find.text('Elena Rostova'), findsOneWidget);
+    expect(find.text('David Kim'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'Medical'));
     await tester.pumpAndSettle();
@@ -156,5 +156,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Maria Gonzalez'), findsOneWidget);
     expect(find.text('David Kim'), findsNothing);
+  });
+
+  testWidgets('HistoryScreen filters by date and shelter name', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: HistoryScreen()));
+
+    await tester.tap(find.text('All Dates'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Yesterday').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Elena Rostova'), findsOneWidget);
+    expect(find.text('Maria Gonzalez'), findsNothing);
+
+    await tester.tap(find.text('Yesterday'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('All Dates').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('All Shelters'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Riverdale Aid Center').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('David Kim'), findsOneWidget);
+    expect(find.text('Maria Gonzalez'), findsNothing);
   });
 }

@@ -12,6 +12,7 @@ class CheckInRecord {
   final String timeAgo;
   final String status;
   final String shelterId;
+  final String shelterName;
   final String location;
 
   const CheckInRecord({
@@ -22,6 +23,7 @@ class CheckInRecord {
     required this.timeAgo,
     required this.status,
     this.shelterId = 'SHL-104',
+    this.shelterName = 'Central Relief Shelter',
     this.location = 'Central District',
   });
 }

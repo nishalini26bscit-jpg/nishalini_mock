@@ -13,12 +13,26 @@ class HistoryScreen extends StatefulWidget {
 class _HistoryScreenState extends State<HistoryScreen> {
   final _searchController = TextEditingController();
   String _selectedStatus = 'All';
+  String _selectedDateFilter = 'All Dates';
+  String _selectedShelterFilter = 'All Shelters';
 
   static const List<String> _filters = [
     'All',
     'Checked In',
     'Medical',
     'Checked Out',
+  ];
+
+  static const List<String> _dateFilters = [
+    'All Dates',
+    'Today',
+    'Yesterday',
+  ];
+
+  static const List<String> _shelterFilters = [
+    'All Shelters',
+    'Central Relief Shelter',
+    'Riverdale Aid Center',
   ];
 
   static const List<CheckInRecord> _savedRecords = [
@@ -40,6 +54,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       timeAgo: 'Today, 3:50 PM',
       status: 'Medical',
       shelterId: 'SHL-108',
+      shelterName: 'Riverdale Aid Center',
       location: 'Riverdale',
     ),
     CheckInRecord(
@@ -147,13 +162,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
     return _records.where((record) {
       final matchesStatus =
           _selectedStatus == 'All' || record.status == _selectedStatus;
+      final matchesDate = _selectedDateFilter == 'All Dates' ||
+          record.timeAgo.startsWith(_selectedDateFilter);
+      final matchesShelter = _selectedShelterFilter == 'All Shelters' ||
+          record.shelterName == _selectedShelterFilter;
       final matchesQuery = query.isEmpty ||
           record.name.toLowerCase().contains(query) ||
           record.shelterId.toLowerCase().contains(query) ||
           record.location.toLowerCase().contains(query) ||
           record.zone.toLowerCase().contains(query) ||
           record.bed.toLowerCase().contains(query);
-      return matchesStatus && matchesQuery;
+      return matchesStatus && matchesDate && matchesShelter && matchesQuery;
     }).toList();
   }
 
@@ -223,6 +242,69 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     },
                   );
                 },
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: DropdownButtonFormField<String>(
+                      initialValue: _selectedDateFilter,
+                      isExpanded: true,
+                      decoration: InputDecoration(
+                        labelText: 'Date',
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      items: _dateFilters
+                          .map(
+                            (d) => DropdownMenuItem(value: d, child: Text(d)),
+                          )
+                          .toList(),
+                      onChanged: (value) {
+                        if (value != null) {
+                          setState(() => _selectedDateFilter = value);
+                        }
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: DropdownButtonFormField<String>(
+                      initialValue: _selectedShelterFilter,
+                      isExpanded: true,
+                      decoration: InputDecoration(
+                        labelText: 'Shelter Name',
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      items: _shelterFilters
+                          .map(
+                            (s) => DropdownMenuItem(
+                              value: s,
+                              child: Text(s, overflow: TextOverflow.ellipsis),
+                            ),
+                          )
+                          .toList(),
+                      onChanged: (value) {
+                        if (value != null) {
+                          setState(() => _selectedShelterFilter = value);
+                        }
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: 8),

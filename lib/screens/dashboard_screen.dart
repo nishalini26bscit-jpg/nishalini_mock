@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 import 'check_in_screen.dart';
+import 'check_out_screen.dart';
 
 class CheckInRecord {
   final String name;
@@ -369,6 +370,19 @@ class _CheckInRecordTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
+        onTap: record.status == 'Checked Out'
+            ? null
+            : () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => CheckOutScreen(
+                      initialName: record.name,
+                      initialBed: record.bed,
+                      initialZone: record.zone,
+                    ),
+                  ),
+                );
+              },
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         leading: CircleAvatar(
           backgroundColor: AppTheme.primaryNavy.withValues(alpha: 0.1),

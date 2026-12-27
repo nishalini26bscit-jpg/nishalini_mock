@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shelter_log/main.dart';
 import 'package:shelter_log/screens/check_in_screen.dart';
+import 'package:shelter_log/screens/check_out_screen.dart';
 import 'package:shelter_log/screens/dashboard_screen.dart';
 import 'package:shelter_log/screens/login_screen.dart';
 import 'package:shelter_log/screens/register_screen.dart';
@@ -76,5 +77,21 @@ void main() {
     expect(find.text('Full name is required'), findsOneWidget);
     expect(find.text('Location is required'), findsOneWidget);
     expect(find.text('Bed ID required'), findsOneWidget);
+  });
+
+  testWidgets('CheckOutScreen validates occupant departure fields', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: CheckOutScreen()));
+
+    expect(find.text('Occupant Check-Out'), findsOneWidget);
+    expect(find.text('Departure Date & Time'), findsOneWidget);
+    expect(find.text('Departure Reason *'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Confirm Check-Out'));
+    await tester.tap(find.text('Confirm Check-Out'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Occupant name is required'), findsOneWidget);
+    expect(find.text('Bed / Cot ID is required'), findsOneWidget);
+    expect(find.text('Staff name is required'), findsOneWidget);
   });
 }

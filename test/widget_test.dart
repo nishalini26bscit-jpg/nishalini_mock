@@ -64,6 +64,10 @@ void main() {
     expect(find.text('Shelter Assignment'), findsOneWidget);
     expect(find.text('Location / Origin *'), findsOneWidget);
     expect(find.text('Check-In Date & Time'), findsOneWidget);
+    expect(find.text('Shelter Name *'), findsOneWidget);
+    expect(find.text('Shelter ID *'), findsOneWidget);
+    expect(find.text('Capacity *'), findsOneWidget);
+    expect(find.text('Occupancy Status *'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Complete Check-In'));
     await tester.tap(find.text('Complete Check-In'));

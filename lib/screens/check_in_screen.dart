@@ -16,10 +16,14 @@ class _CheckInScreenState extends State<CheckInScreen> {
   final _phoneController = TextEditingController();
   final _locationController = TextEditingController();
   final _emergencyContactController = TextEditingController();
+  final _shelterNameController = TextEditingController(text: 'Central Relief Shelter');
+  final _shelterIdController = TextEditingController(text: 'SHL-104');
+  final _capacityController = TextEditingController(text: '100');
   final _bedController = TextEditingController();
   final _notesController = TextEditingController();
 
   String _selectedZone = 'Family Zone A';
+  String _occupancyStatus = 'Available (78/100)';
   int _partySize = 1;
   DateTime _checkInDateTime = DateTime.now();
   final Set<String> _selectedNeeds = {};
@@ -29,6 +33,12 @@ class _CheckInScreenState extends State<CheckInScreen> {
     'General Hall A',
     'General Hall B',
     'Medical Bay',
+  ];
+
+  static const List<String> _occupancyStatuses = [
+    'Available (78/100)',
+    'Near Capacity',
+    'Full',
   ];
 
   static const List<String> _specialNeeds = [
@@ -46,6 +56,9 @@ class _CheckInScreenState extends State<CheckInScreen> {
     _phoneController.dispose();
     _locationController.dispose();
     _emergencyContactController.dispose();
+    _shelterNameController.dispose();
+    _shelterIdController.dispose();
+    _capacityController.dispose();
     _bedController.dispose();
     _notesController.dispose();
     super.dispose();
@@ -250,6 +263,87 @@ class _CheckInScreenState extends State<CheckInScreen> {
                   title: 'Shelter Assignment',
                 ),
                 const SizedBox(height: 12),
+                TextFormField(
+                  controller: _shelterNameController,
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? 'Shelter name is required'
+                      : null,
+                  decoration: InputDecoration(
+                    labelText: 'Shelter Name *',
+                    prefixIcon: const Icon(Icons.apartment_outlined),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextFormField(
+                        controller: _shelterIdController,
+                        textCapitalization: TextCapitalization.characters,
+                        textInputAction: TextInputAction.next,
+                        validator: (v) => (v == null || v.trim().isEmpty)
+                            ? 'Shelter ID required'
+                            : null,
+                        decoration: InputDecoration(
+                          labelText: 'Shelter ID *',
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: TextFormField(
+                        controller: _capacityController,
+                        keyboardType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        validator: (v) {
+                          final cap = int.tryParse(v?.trim() ?? '');
+                          if (cap == null || cap <= 0) {
+                            return 'Valid capacity';
+                          }
+                          return null;
+                        },
+                        decoration: InputDecoration(
+                          labelText: 'Capacity *',
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                DropdownButtonFormField<String>(
+                  initialValue: _occupancyStatus,
+                  decoration: InputDecoration(
+                    labelText: 'Occupancy Status *',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  items: _occupancyStatuses
+                      .map(
+                        (status) => DropdownMenuItem(
+                          value: status,
+                          child: Text(status),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() => _occupancyStatus = value);
+                    }
+                  },
+                ),
+                const SizedBox(height: 14),
                 DropdownButtonFormField<String>(
                   initialValue: _selectedZone,
                   decoration: InputDecoration(

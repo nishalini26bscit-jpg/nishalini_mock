@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shelter_log/main.dart';
+import 'package:shelter_log/screens/check_in_screen.dart';
 import 'package:shelter_log/screens/dashboard_screen.dart';
 import 'package:shelter_log/screens/login_screen.dart';
 import 'package:shelter_log/screens/register_screen.dart';
@@ -53,5 +54,20 @@ void main() {
     expect(find.text('Quick Access'), findsOneWidget);
     expect(find.text('Recent Check-In Records'), findsOneWidget);
     expect(find.text('Maria Gonzalez'), findsOneWidget);
+  });
+
+  testWidgets('CheckInScreen validates required personal and shelter fields', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: CheckInScreen()));
+
+    expect(find.text('Emergency Check-In'), findsOneWidget);
+    expect(find.text('Personal Information'), findsOneWidget);
+    expect(find.text('Shelter Assignment'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Complete Check-In'));
+    await tester.tap(find.text('Complete Check-In'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Full name is required'), findsOneWidget);
+    expect(find.text('Bed ID required'), findsOneWidget);
   });
 }

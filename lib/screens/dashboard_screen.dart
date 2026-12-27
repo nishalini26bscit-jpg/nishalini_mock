@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
+import 'check_in_screen.dart';
 
 class CheckInRecord {
   final String name;
@@ -190,7 +191,13 @@ class DashboardScreen extends StatelessWidget {
                     icon: Icons.person_add_rounded,
                     label: 'Check-In',
                     color: AppTheme.emergencyAmber,
-                    onTap: () => _showActionMessage(context, 'New Check-In'),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const CheckInScreen(),
+                        ),
+                      );
+                    },
                   ),
                 ),
                 const SizedBox(width: 12),

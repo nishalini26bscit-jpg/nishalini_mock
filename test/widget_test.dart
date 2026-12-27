@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shelter_log/main.dart';
@@ -11,6 +12,7 @@ import 'package:shelter_log/screens/preparedness_screen.dart';
 import 'package:shelter_log/screens/profile_screen.dart';
 import 'package:shelter_log/screens/safety_checklist_screen.dart';
 import 'package:shelter_log/screens/summary_report_screen.dart';
+import 'package:shelter_log/services/storage_service.dart';
 import 'package:shelter_log/screens/login_screen.dart';
 import 'package:shelter_log/screens/register_screen.dart';
 
@@ -282,5 +284,37 @@ void main() {
     expect(find.text('Emergency Safety Alert'), findsOneWidget);
     expect(find.text('New Check-In Recorded'), findsOneWidget);
     expect(find.text('Occupant Checked Out'), findsOneWidget);
+  });
+
+  test('StorageService saves and retrieves shelter records', () async {
+    final tempFile =
+        '${Directory.systemTemp.path}/test_shelterlog_${DateTime.now().millisecondsSinceEpoch}.json';
+    final storage = StorageService(filePath: tempFile);
+
+    const records = [
+      CheckInRecord(
+        name: 'Maria Gonzalez',
+        zone: 'Family Zone A',
+        bed: 'A-12',
+        partySize: 3,
+        timeAgo: '8m ago',
+        status: 'Checked In',
+        shelterId: 'SHL-104',
+        location: 'Oakridge',
+      ),
+    ];
+
+    await storage.saveRecords(records);
+    final loaded = await storage.loadRecords();
+
+    expect(loaded.length, 1);
+    expect(loaded.first.name, 'Maria Gonzalez');
+    expect(loaded.first.shelterId, 'SHL-104');
+    expect(loaded.first.location, 'Oakridge');
+
+    final file = File(tempFile);
+    if (await file.exists()) {
+      await file.delete();
+    }
   });
 }

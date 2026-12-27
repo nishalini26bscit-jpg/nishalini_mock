@@ -32,6 +32,31 @@ class CheckInRecord {
     this.shelterName = 'Central Relief Shelter',
     this.location = 'Central District',
   });
+
+  Map<String, dynamic> toJson() => {
+        'name': name,
+        'zone': zone,
+        'bed': bed,
+        'partySize': partySize,
+        'timeAgo': timeAgo,
+        'status': status,
+        'shelterId': shelterId,
+        'shelterName': shelterName,
+        'location': location,
+      };
+
+  factory CheckInRecord.fromJson(Map<String, dynamic> json) => CheckInRecord(
+        name: json['name'] as String? ?? '',
+        zone: json['zone'] as String? ?? '',
+        bed: json['bed'] as String? ?? '',
+        partySize: json['partySize'] as int? ?? 1,
+        timeAgo: json['timeAgo'] as String? ?? '',
+        status: json['status'] as String? ?? 'Checked In',
+        shelterId: json['shelterId'] as String? ?? 'SHL-104',
+        shelterName:
+            json['shelterName'] as String? ?? 'Central Relief Shelter',
+        location: json['location'] as String? ?? 'Central District',
+      );
 }
 
 class DashboardScreen extends StatelessWidget {

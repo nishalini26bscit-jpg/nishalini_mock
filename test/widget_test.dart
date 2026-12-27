@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shelter_log/main.dart';
+import 'package:shelter_log/screens/login_screen.dart';
 
 void main() {
   testWidgets('Welcome screen renders ShelterLog branding', (WidgetTester tester) async {
@@ -8,5 +10,24 @@ void main() {
     expect(find.text('ShelterLog'), findsOneWidget);
     expect(find.text('EMERGENCY SHELTER CHECK-IN'), findsOneWidget);
     expect(find.text('Enter ShelterLog'), findsOneWidget);
+  });
+
+  testWidgets('Login screen validates email, password, and confirm password', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+
+    await tester.tap(find.text('Sign In'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Email is required'), findsOneWidget);
+    expect(find.text('Password is required'), findsOneWidget);
+    expect(find.text('Please confirm your password'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField).at(0), 'staff@shelterlog.org');
+    await tester.enterText(find.byType(TextFormField).at(1), 'Shelter123');
+    await tester.enterText(find.byType(TextFormField).at(2), 'Mismatch123');
+    await tester.tap(find.text('Sign In'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Passwords do not match'), findsOneWidget);
   });
 }

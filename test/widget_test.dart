@@ -143,4 +143,18 @@ void main() {
 
     expect(find.text('Maria Gonzalez'), findsNothing);
   });
+
+  testWidgets('HistoryScreen searches by name, shelter ID, or location', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: HistoryScreen()));
+
+    await tester.enterText(find.byType(TextField), 'SHL-108');
+    await tester.pumpAndSettle();
+    expect(find.text('David Kim'), findsOneWidget);
+    expect(find.text('Maria Gonzalez'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'Oakridge');
+    await tester.pumpAndSettle();
+    expect(find.text('Maria Gonzalez'), findsOneWidget);
+    expect(find.text('David Kim'), findsNothing);
+  });
 }

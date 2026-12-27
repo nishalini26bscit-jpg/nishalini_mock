@@ -11,6 +11,8 @@ class CheckInRecord {
   final int partySize;
   final String timeAgo;
   final String status;
+  final String shelterId;
+  final String location;
 
   const CheckInRecord({
     required this.name,
@@ -19,6 +21,8 @@ class CheckInRecord {
     required this.partySize,
     required this.timeAgo,
     required this.status,
+    this.shelterId = 'SHL-104',
+    this.location = 'Central District',
   });
 }
 

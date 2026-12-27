@@ -29,6 +29,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
       partySize: 3,
       timeAgo: 'Today, 4:15 PM',
       status: 'Checked In',
+      shelterId: 'SHL-104',
+      location: 'Oakridge',
     ),
     CheckInRecord(
       name: 'David Kim',
@@ -37,6 +39,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
       partySize: 1,
       timeAgo: 'Today, 3:50 PM',
       status: 'Medical',
+      shelterId: 'SHL-108',
+      location: 'Riverdale',
     ),
     CheckInRecord(
       name: 'Sarah Jenkins',
@@ -145,6 +149,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
           _selectedStatus == 'All' || record.status == _selectedStatus;
       final matchesQuery = query.isEmpty ||
           record.name.toLowerCase().contains(query) ||
+          record.shelterId.toLowerCase().contains(query) ||
+          record.location.toLowerCase().contains(query) ||
           record.zone.toLowerCase().contains(query) ||
           record.bed.toLowerCase().contains(query);
       return matchesStatus && matchesQuery;
@@ -179,7 +185,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 controller: _searchController,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
-                  hintText: 'Search by name, zone, or bed...',
+                  hintText: 'Search by name, shelter ID, or location...',
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: _searchController.text.isNotEmpty
                       ? IconButton(
@@ -267,7 +273,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               ),
                             ),
                             subtitle: Text(
-                              '${record.zone} • Bed ${record.bed} • Party of ${record.partySize}',
+                              '${record.shelterId} • ${record.location} • Bed ${record.bed}',
                               style: const TextStyle(
                                 fontSize: 12,
                                 color: AppTheme.textSecondary,

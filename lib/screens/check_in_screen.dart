@@ -1,0 +1,342 @@
+import 'package:material_ui/material_ui.dart';
+import '../theme/app_theme.dart';
+import 'dashboard_screen.dart';
+
+class CheckInScreen extends StatefulWidget {
+  const CheckInScreen({super.key});
+
+  @override
+  State<CheckInScreen> createState() => _CheckInScreenState();
+}
+
+class _CheckInScreenState extends State<CheckInScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+  final _ageController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _emergencyContactController = TextEditingController();
+  final _bedController = TextEditingController();
+  final _notesController = TextEditingController();
+
+  String _selectedZone = 'Family Zone A';
+  int _partySize = 1;
+  final Set<String> _selectedNeeds = {};
+
+  static const List<String> _zones = [
+    'Family Zone A',
+    'General Hall A',
+    'General Hall B',
+    'Medical Bay',
+  ];
+
+  static const List<String> _specialNeeds = [
+    'Medical Attention',
+    'Mobility Aid',
+    'Medication',
+    'Infant / Child Care',
+    'Dietary',
+  ];
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _ageController.dispose();
+    _phoneController.dispose();
+    _emergencyContactController.dispose();
+    _bedController.dispose();
+    _notesController.dispose();
+    super.dispose();
+  }
+
+  void _submitCheckIn() {
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      return;
+    }
+
+    final record = CheckInRecord(
+      name: _nameController.text.trim(),
+      zone: _selectedZone,
+      bed: _bedController.text.trim().toUpperCase(),
+      partySize: _partySize,
+      timeAgo: 'Just now',
+      status: _selectedNeeds.contains('Medical Attention')
+          ? 'Medical'
+          : 'Checked In',
+    );
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Checked in ${record.name} to ${record.zone} (Bed ${record.bed})',
+        ),
+        backgroundColor: AppTheme.safeTeal,
+      ),
+    );
+    Navigator.of(context).pop(record);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Emergency Check-In'),
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const _SectionHeader(
+                  icon: Icons.person_outline_rounded,
+                  title: 'Personal Information',
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _nameController,
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? 'Full name is required'
+                      : null,
+                  decoration: InputDecoration(
+                    labelText: 'Full Name *',
+                    hintText: 'e.g. Maria Gonzalez',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: TextFormField(
+                        controller: _ageController,
+                        keyboardType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        validator: (v) {
+                          final age = int.tryParse(v?.trim() ?? '');
+                          if (age == null || age < 0 || age > 120) {
+                            return 'Valid age';
+                          }
+                          return null;
+                        },
+                        decoration: InputDecoration(
+                          labelText: 'Age *',
+                          hintText: '34',
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      flex: 3,
+                      child: TextFormField(
+                        controller: _phoneController,
+                        keyboardType: TextInputType.phone,
+                        textInputAction: TextInputAction.next,
+                        validator: (v) => (v == null || v.trim().length < 7)
+                            ? 'Enter valid phone'
+                            : null,
+                        decoration: InputDecoration(
+                          labelText: 'Phone Number *',
+                          hintText: '555-0148',
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                TextFormField(
+                  controller: _emergencyContactController,
+                  textInputAction: TextInputAction.next,
+                  decoration: InputDecoration(
+                    labelText: 'Emergency Contact (Name & Phone)',
+                    hintText: 'Optional',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                const _SectionHeader(
+                  icon: Icons.home_work_outlined,
+                  title: 'Shelter Assignment',
+                ),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<String>(
+                  initialValue: _selectedZone,
+                  decoration: InputDecoration(
+                    labelText: 'Shelter Zone *',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  items: _zones
+                      .map(
+                        (zone) => DropdownMenuItem(
+                          value: zone,
+                          child: Text(zone),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() => _selectedZone = value);
+                    }
+                  },
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextFormField(
+                        controller: _bedController,
+                        textCapitalization: TextCapitalization.characters,
+                        textInputAction: TextInputAction.next,
+                        validator: (v) => (v == null || v.trim().isEmpty)
+                            ? 'Bed ID required'
+                            : null,
+                        decoration: InputDecoration(
+                          labelText: 'Bed / Cot ID *',
+                          hintText: 'e.g. A-12',
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: InputDecorator(
+                        decoration: InputDecoration(
+                          labelText: 'Party Size',
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.remove_circle_outline),
+                              onPressed: _partySize > 1
+                                  ? () => setState(() => _partySize--)
+                                  : null,
+                            ),
+                            Text(
+                              '$_partySize',
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.add_circle_outline),
+                              onPressed: _partySize < 15
+                                  ? () => setState(() => _partySize++)
+                                  : null,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                const Text(
+                  'Medical & Special Needs',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: AppTheme.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: _specialNeeds.map((need) {
+                    final selected = _selectedNeeds.contains(need);
+                    return FilterChip(
+                      label: Text(need),
+                      selected: selected,
+                      selectedColor: AppTheme.emergencyAmber.withValues(
+                        alpha: 0.25,
+                      ),
+                      onSelected: (isSelected) {
+                        setState(() {
+                          if (isSelected) {
+                            _selectedNeeds.add(need);
+                          } else {
+                            _selectedNeeds.remove(need);
+                          }
+                        });
+                      },
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 14),
+                TextFormField(
+                  controller: _notesController,
+                  maxLines: 3,
+                  decoration: InputDecoration(
+                    labelText: 'Additional Notes',
+                    hintText: 'Allergies, pets, mobility or intake notes...',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                ElevatedButton.icon(
+                  onPressed: _submitCheckIn,
+                  icon: const Icon(Icons.check_circle_outline_rounded),
+                  label: const Text('Complete Check-In'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  final IconData icon;
+  final String title;
+
+  const _SectionHeader({required this.icon, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Icon(icon, color: AppTheme.primaryNavy, size: 22),
+        const SizedBox(width: 8),
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+            color: AppTheme.textPrimary,
+          ),
+        ),
+      ],
+    );
+  }
+}

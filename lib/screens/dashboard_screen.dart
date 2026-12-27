@@ -5,6 +5,7 @@ import 'check_out_screen.dart';
 import 'current_status_screen.dart';
 import 'history_screen.dart';
 import 'preparedness_screen.dart';
+import 'safety_checklist_screen.dart';
 
 class CheckInRecord {
   final String name;
@@ -234,10 +235,16 @@ class DashboardScreen extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: _QuickAccessCard(
-                    icon: Icons.bed_rounded,
-                    label: 'Bed Map',
+                    icon: Icons.checklist_rounded,
+                    label: 'Checklist',
                     color: AppTheme.primaryNavy,
-                    onTap: () => _showActionMessage(context, 'Bed Map'),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const SafetyChecklistScreen(),
+                        ),
+                      );
+                    },
                   ),
                 ),
                 const SizedBox(width: 12),

@@ -7,6 +7,7 @@ import 'package:shelter_log/screens/current_status_screen.dart';
 import 'package:shelter_log/screens/dashboard_screen.dart';
 import 'package:shelter_log/screens/history_screen.dart';
 import 'package:shelter_log/screens/preparedness_screen.dart';
+import 'package:shelter_log/screens/safety_checklist_screen.dart';
 import 'package:shelter_log/screens/login_screen.dart';
 import 'package:shelter_log/screens/register_screen.dart';
 
@@ -216,5 +217,19 @@ void main() {
     expect(find.text('Disaster Response Guidance'), findsOneWidget);
     expect(find.text('Floods'), findsOneWidget);
     expect(find.text('Earthquakes'), findsOneWidget);
+  });
+
+  testWidgets('SafetyChecklistScreen tracks task completion', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: SafetyChecklistScreen()));
+
+    expect(find.text('Safety Checklist'), findsOneWidget);
+    expect(find.text('2 of 6 tasks completed'), findsOneWidget);
+
+    await tester.tap(
+      find.text('Test backup generator and emergency flashlights'),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('3 of 6 tasks completed'), findsOneWidget);
   });
 }

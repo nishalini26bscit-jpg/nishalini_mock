@@ -209,5 +209,12 @@ void main() {
     expect(find.text('Safety First'), findsOneWidget);
     expect(find.text('Fire & Evacuation'), findsOneWidget);
     expect(find.text('Medical & First Aid'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Earthquakes'),
+      200,
+    );
+    expect(find.text('Disaster Response Guidance'), findsOneWidget);
+    expect(find.text('Floods'), findsOneWidget);
+    expect(find.text('Earthquakes'), findsOneWidget);
   });
 }

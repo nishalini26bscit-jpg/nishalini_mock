@@ -47,6 +47,49 @@ class PreparednessScreen extends StatelessWidget {
     ),
   ];
 
+  static const List<_SafetyGuideline> _disasterResponses = [
+    _SafetyGuideline(
+      title: 'Floods',
+      icon: Icons.water_drop_rounded,
+      color: Color(0xFF0284C7),
+      steps: [
+        'Move immediately to higher floors or elevated ground.',
+        'Never walk, swim, or drive through moving floodwaters.',
+        'Avoid contact with electrical equipment in wet areas.',
+      ],
+    ),
+    _SafetyGuideline(
+      title: 'Cyclones & High Winds',
+      icon: Icons.cyclone_rounded,
+      color: AppTheme.primaryNavy,
+      steps: [
+        'Stay indoors in an interior room away from windows and skylights.',
+        'Keep emergency radio or phone alerts active for storm updates.',
+        'Do not go outside during the calm eye of the storm.',
+      ],
+    ),
+    _SafetyGuideline(
+      title: 'Earthquakes',
+      icon: Icons.vibration_rounded,
+      color: AppTheme.emergencyCoral,
+      steps: [
+        'Drop, Cover, and Hold On under a sturdy table or against an interior wall.',
+        'Stay away from glass, shelves, and heavy hanging objects.',
+        'Expect aftershocks and evacuate only when shaking stops.',
+      ],
+    ),
+    _SafetyGuideline(
+      title: 'Power Outage & Other Emergencies',
+      icon: Icons.bolt_rounded,
+      color: AppTheme.emergencyAmber,
+      steps: [
+        'Use battery-powered flashlights instead of open flames or candles.',
+        'Conserve mobile phone battery for emergency communications.',
+        'Report gas odors, sparks, or structural damage to staff at once.',
+      ],
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -102,6 +145,17 @@ class PreparednessScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             ..._guidelines.map((item) => _GuidelineCard(guideline: item)),
+            const SizedBox(height: 12),
+            const Text(
+              'Disaster Response Guidance',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: AppTheme.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 12),
+            ..._disasterResponses.map((item) => _GuidelineCard(guideline: item)),
           ],
         ),
       ),

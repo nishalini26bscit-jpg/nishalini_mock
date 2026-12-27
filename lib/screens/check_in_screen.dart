@@ -24,11 +24,13 @@ class _CheckInScreenState extends State<CheckInScreen> {
   final _phoneController = TextEditingController();
   final _emergencyController = TextEditingController();
   final _bedController = TextEditingController();
+  final _notesController = TextEditingController();
 
   AgeGroup _ageGroup = AgeGroup.adult;
   Gender _gender = Gender.female;
   int _partySize = 1;
   late String _selectedZone;
+  final Set<SpecialNeed> _selectedNeeds = {};
 
   @override
   void initState() {
@@ -43,7 +45,37 @@ class _CheckInScreenState extends State<CheckInScreen> {
     _phoneController.dispose();
     _emergencyController.dispose();
     _bedController.dispose();
+    _notesController.dispose();
     super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    final resident = Resident(
+      id: 'res-${DateTime.now().millisecondsSinceEpoch}',
+      fullName: _nameController.text.trim(),
+      ageGroup: _ageGroup,
+      gender: _gender,
+      phone: _phoneController.text.trim(),
+      emergencyContact: _emergencyController.text.trim(),
+      partySize: _partySize,
+      zone: _selectedZone,
+      bedNumber: _bedController.text.trim().toUpperCase(),
+      specialNeeds: _selectedNeeds.toList(),
+      notes: _notesController.text.trim(),
+      checkInTime: DateTime.now(),
+    );
+
+    await widget.repository.checkInResident(resident);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('${resident.fullName} checked in to ${resident.zone}'),
+        backgroundColor: AppColors.success,
+      ),
+    );
+    widget.onCheckedIn();
   }
 
   @override
@@ -195,6 +227,56 @@ class _CheckInScreenState extends State<CheckInScreen> {
               ),
             ),
           ),
+          const SizedBox(height: 20),
+          const Text(
+            'Medical & Special Needs',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: SpecialNeed.values.map((need) {
+              final selected = _selectedNeeds.contains(need);
+              return FilterChip(
+                label: Text(need.label),
+                selected: selected,
+                selectedColor: AppColors.accent.withValues(alpha: 0.18),
+                onSelected: (val) {
+                  setState(() {
+                    if (val) {
+                      _selectedNeeds.add(need);
+                    } else {
+                      _selectedNeeds.remove(need);
+                    }
+                  });
+                },
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _notesController,
+            maxLines: 3,
+            decoration: const InputDecoration(
+              labelText: 'Additional Notes',
+              hintText: 'Allergies, dietary needs, or special instructions...',
+            ),
+          ),
+          const SizedBox(height: 20),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: _submit,
+              icon: const Icon(Icons.check_circle_outline_rounded),
+              label: const Text('Complete Check-In'),
+            ),
+          ),
+          const SizedBox(height: 24),
         ],
       ),
     );

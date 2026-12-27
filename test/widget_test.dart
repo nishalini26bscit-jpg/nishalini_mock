@@ -53,6 +53,9 @@ void main() {
 
     expect(find.text('ShelterLog Dashboard'), findsOneWidget);
     expect(find.text('Shelter Status'), findsOneWidget);
+    expect(find.text('Checked-In'), findsOneWidget);
+    expect(find.text('Checked-Out'), findsOneWidget);
+    expect(find.text('Available Capacity'), findsOneWidget);
     expect(find.text('Quick Access'), findsOneWidget);
     expect(find.text('Recent Check-In Records'), findsOneWidget);
     expect(find.text('Maria Gonzalez'), findsOneWidget);

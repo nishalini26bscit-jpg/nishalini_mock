@@ -74,9 +74,15 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const occupiedBeds = 78;
-    const totalBeds = 100;
-    const occupancyRatio = occupiedBeds / totalBeds;
+    const totalCapacity = 100;
+    final checkedInPeople = _recentCheckIns
+        .where((r) => r.status != 'Checked Out')
+        .fold<int>(0, (sum, r) => sum + r.partySize);
+    final checkedOutPeople = _recentCheckIns
+        .where((r) => r.status == 'Checked Out')
+        .fold<int>(0, (sum, r) => sum + r.partySize);
+    final availableCapacity = (totalCapacity - checkedInPeople).clamp(0, totalCapacity);
+    final occupancyRatio = checkedInPeople / totalCapacity;
 
     return Scaffold(
       appBar: AppBar(
@@ -151,18 +157,18 @@ class DashboardScreen extends StatelessWidget {
                   Row(
                     children: [
                       _StatusMetric(
-                        value: '$occupiedBeds / $totalBeds',
-                        label: 'Beds Occupied',
+                        value: '$checkedInPeople',
+                        label: 'Checked-In',
                       ),
                       const SizedBox(width: 24),
-                      const _StatusMetric(
-                        value: '22',
-                        label: 'Available',
+                      _StatusMetric(
+                        value: '$checkedOutPeople',
+                        label: 'Checked-Out',
                       ),
                       const SizedBox(width: 24),
-                      const _StatusMetric(
-                        value: '4',
-                        label: 'Active Zones',
+                      _StatusMetric(
+                        value: '$availableCapacity / $totalCapacity',
+                        label: 'Available Capacity',
                       ),
                     ],
                   ),

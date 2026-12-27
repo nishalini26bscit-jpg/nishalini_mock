@@ -1,25 +1,17 @@
-# Shelter Log
+# shelter_log
 
-**Shelter Log** is a modern, user-friendly emergency shelter check-in log application built with Flutter and Material 3. It is designed for rapid, offline-first intake, bed/zone management, special-needs tracking, and check-out logging during emergency response operations.
+A new Flutter project.
 
-## Key Features
+## Getting Started
 
-- **Live Capacity Dashboard**: Real-time occupancy meter, available bed count, status indicator (Open / Near Capacity / Full), emergency alert banner, and recent activity feed.
-- **Fast Resident Check-In**: Capture full name, age group, gender, contact info, emergency contact, party size, zone/bed assignment, and medical/special-needs flags.
-- **Active Resident Directory**: Searchable and filterable list of currently checked-in residents with quick detail inspection, bed/note updates, and one-tap check-out.
-- **Check-Out History**: Audit log of past residents with check-in/check-out timestamps, stay duration, and destination notes.
-- **Shelter Settings & Export**: Configure shelter name, total bed capacity, and zones; copy a formatted shift summary report to the clipboard.
+This project is a starting point for a Flutter application.
 
-## Architecture
+A few resources to get you started if this is your first Flutter project:
 
-```
-lib/
-├── main.dart
-├── app.dart
-├── theme/          # Material 3 theme, colors, status styles
-├── models/         # Resident, ShelterSettings, ActivityLogEntry, enums
-├── services/       # StorageService, ShelterRepository, demo seed data
-├── utils/          # Date/duration formatters, summary report generator
-├── widgets/        # Reusable cards, badges, tiles, filters, banners
-└── screens/        # Dashboard, Check-In, Residents, History, Settings
-```
+- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
+- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.

@@ -4,6 +4,7 @@ import 'package:shelter_log/main.dart';
 import 'package:shelter_log/screens/check_in_screen.dart';
 import 'package:shelter_log/screens/check_out_screen.dart';
 import 'package:shelter_log/screens/dashboard_screen.dart';
+import 'package:shelter_log/screens/history_screen.dart';
 import 'package:shelter_log/screens/login_screen.dart';
 import 'package:shelter_log/screens/register_screen.dart';
 
@@ -93,5 +94,19 @@ void main() {
     expect(find.text('Occupant name is required'), findsOneWidget);
     expect(find.text('Bed / Cot ID is required'), findsOneWidget);
     expect(find.text('Staff name is required'), findsOneWidget);
+  });
+
+  testWidgets('HistoryScreen displays saved records and filters by status', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: HistoryScreen()));
+
+    expect(find.text('Check-In History'), findsOneWidget);
+    expect(find.text('Maria Gonzalez'), findsOneWidget);
+    expect(find.text('Elena Rostova'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Medical'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('David Kim'), findsOneWidget);
+    expect(find.text('Maria Gonzalez'), findsNothing);
   });
 }

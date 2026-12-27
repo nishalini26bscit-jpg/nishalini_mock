@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 import 'check_in_screen.dart';
 import 'check_out_screen.dart';
+import 'history_screen.dart';
 
 class CheckInRecord {
   final String name;
@@ -244,7 +245,13 @@ class DashboardScreen extends StatelessWidget {
                   ),
                 ),
                 TextButton(
-                  onPressed: () => _showActionMessage(context, 'View All'),
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const HistoryScreen(),
+                      ),
+                    );
+                  },
                   child: const Text('View All'),
                 ),
               ],

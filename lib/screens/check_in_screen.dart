@@ -23,15 +23,26 @@ class _CheckInScreenState extends State<CheckInScreen> {
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
   final _emergencyController = TextEditingController();
+  final _bedController = TextEditingController();
 
   AgeGroup _ageGroup = AgeGroup.adult;
   Gender _gender = Gender.female;
+  int _partySize = 1;
+  late String _selectedZone;
+
+  @override
+  void initState() {
+    super.initState();
+    final zones = widget.repository.settings.zones;
+    _selectedZone = zones.isNotEmpty ? zones.first : 'Zone A';
+  }
 
   @override
   void dispose() {
     _nameController.dispose();
     _phoneController.dispose();
     _emergencyController.dispose();
+    _bedController.dispose();
     super.dispose();
   }
 
@@ -106,6 +117,82 @@ class _CheckInScreenState extends State<CheckInScreen> {
             decoration: const InputDecoration(
               labelText: 'Emergency Contact (Name & Phone)',
               prefixIcon: Icon(Icons.contact_phone_outlined),
+            ),
+          ),
+          const SizedBox(height: 20),
+          const Text(
+            'Shelter Assignment',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                flex: 2,
+                child: DropdownButtonFormField<String>(
+                  value: _selectedZone,
+                  decoration: const InputDecoration(labelText: 'Zone'),
+                  items: widget.repository.settings.zones
+                      .map((z) => DropdownMenuItem(value: z, child: Text(z)))
+                      .toList(),
+                  onChanged: (val) {
+                    if (val != null) setState(() => _selectedZone = val);
+                  },
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextFormField(
+                  controller: _bedController,
+                  decoration: const InputDecoration(
+                    labelText: 'Bed / Cot *',
+                    hintText: 'A-12',
+                  ),
+                  validator: (val) => (val == null || val.trim().isEmpty)
+                      ? 'Required'
+                      : null,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Party Size (People)',
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                  ),
+                  Row(
+                    children: [
+                      IconButton(
+                        onPressed: _partySize > 1
+                            ? () => setState(() => _partySize--)
+                            : null,
+                        icon: const Icon(Icons.remove_circle_outline),
+                      ),
+                      Text(
+                        '$_partySize',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () => setState(() => _partySize++),
+                        icon: const Icon(Icons.add_circle_outline),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ],

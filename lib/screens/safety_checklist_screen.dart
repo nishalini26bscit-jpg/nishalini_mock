@@ -13,6 +13,20 @@ class _ChecklistItem {
   });
 }
 
+class _EssentialCategory {
+  final String title;
+  final String details;
+  final IconData icon;
+  final Color color;
+
+  const _EssentialCategory({
+    required this.title,
+    required this.details,
+    required this.icon,
+    required this.color,
+  });
+}
+
 class SafetyChecklistScreen extends StatefulWidget {
   const SafetyChecklistScreen({super.key});
 
@@ -47,6 +61,33 @@ class _SafetyChecklistScreenState extends State<SafetyChecklistScreen> {
     _ChecklistItem(
       title: 'Inspect fire extinguishers and smoke alarms',
       category: 'Fire Safety',
+    ),
+  ];
+
+  static const List<_EssentialCategory> _essentials = [
+    _EssentialCategory(
+      title: 'Food',
+      details: 'Non-perishable rations, canned goods, infant formula',
+      icon: Icons.restaurant_rounded,
+      color: AppTheme.emergencyAmber,
+    ),
+    _EssentialCategory(
+      title: 'Water',
+      details: '1 gallon per person per day (minimum 3-day supply)',
+      icon: Icons.water_drop_rounded,
+      color: Color(0xFF0284C7),
+    ),
+    _EssentialCategory(
+      title: 'Medicines',
+      details: 'Prescription medications, first-aid kit, inhalers',
+      icon: Icons.medication_rounded,
+      color: AppTheme.safeTeal,
+    ),
+    _EssentialCategory(
+      title: 'Important Documents',
+      details: 'IDs, medical records, insurance, emergency contacts',
+      icon: Icons.folder_shared_rounded,
+      color: AppTheme.primaryNavy,
     ),
   ];
 
@@ -166,6 +207,42 @@ class _SafetyChecklistScreenState extends State<SafetyChecklistScreen> {
                       item.isCompleted = checked ?? false;
                     });
                   },
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Emergency Essentials',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: AppTheme.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 10),
+            ..._essentials.map(
+              (essential) => Card(
+                margin: const EdgeInsets.only(bottom: 10),
+                child: ListTile(
+                  leading: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: essential.color.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(essential.icon, color: essential.color),
+                  ),
+                  title: Text(
+                    essential.title,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  subtitle: Text(
+                    essential.details,
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      color: AppTheme.textSecondary,
+                    ),
+                  ),
                 ),
               ),
             ),

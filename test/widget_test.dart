@@ -231,5 +231,15 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('3 of 6 tasks completed'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Important Documents'),
+      200,
+    );
+    expect(find.text('Emergency Essentials'), findsOneWidget);
+    expect(find.text('Food'), findsOneWidget);
+    expect(find.text('Water'), findsOneWidget);
+    expect(find.text('Medicines'), findsOneWidget);
+    expect(find.text('Important Documents'), findsOneWidget);
   });
 }

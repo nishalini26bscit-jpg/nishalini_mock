@@ -1,0 +1,256 @@
+import 'package:material_ui/material_ui.dart';
+import '../theme/app_theme.dart';
+import 'dashboard_screen.dart';
+
+class HistoryScreen extends StatefulWidget {
+  const HistoryScreen({super.key});
+
+  @override
+  State<HistoryScreen> createState() => _HistoryScreenState();
+}
+
+class _HistoryScreenState extends State<HistoryScreen> {
+  final _searchController = TextEditingController();
+  String _selectedStatus = 'All';
+
+  static const List<String> _filters = [
+    'All',
+    'Checked In',
+    'Medical',
+    'Checked Out',
+  ];
+
+  static const List<CheckInRecord> _savedRecords = [
+    CheckInRecord(
+      name: 'Maria Gonzalez',
+      zone: 'Family Zone A',
+      bed: 'A-12',
+      partySize: 3,
+      timeAgo: 'Today, 4:15 PM',
+      status: 'Checked In',
+    ),
+    CheckInRecord(
+      name: 'David Kim',
+      zone: 'Medical Bay',
+      bed: 'M-04',
+      partySize: 1,
+      timeAgo: 'Today, 3:50 PM',
+      status: 'Medical',
+    ),
+    CheckInRecord(
+      name: 'Sarah Jenkins',
+      zone: 'General Hall B',
+      bed: 'B-19',
+      partySize: 2,
+      timeAgo: 'Today, 3:10 PM',
+      status: 'Checked In',
+    ),
+    CheckInRecord(
+      name: 'Omar Hassan',
+      zone: 'General Hall A',
+      bed: 'A-07',
+      partySize: 1,
+      timeAgo: 'Today, 2:05 PM',
+      status: 'Checked Out',
+    ),
+    CheckInRecord(
+      name: 'Elena Rostova',
+      zone: 'Family Zone A',
+      bed: 'A-03',
+      partySize: 4,
+      timeAgo: 'Yesterday, 9:40 PM',
+      status: 'Checked In',
+    ),
+    CheckInRecord(
+      name: 'Marcus Vance',
+      zone: 'General Hall B',
+      bed: 'B-11',
+      partySize: 1,
+      timeAgo: 'Yesterday, 6:20 PM',
+      status: 'Checked Out',
+    ),
+  ];
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  List<CheckInRecord> get _filteredRecords {
+    final query = _searchController.text.trim().toLowerCase();
+    return _savedRecords.where((record) {
+      final matchesStatus =
+          _selectedStatus == 'All' || record.status == _selectedStatus;
+      final matchesQuery = query.isEmpty ||
+          record.name.toLowerCase().contains(query) ||
+          record.zone.toLowerCase().contains(query) ||
+          record.bed.toLowerCase().contains(query);
+      return matchesStatus && matchesQuery;
+    }).toList();
+  }
+
+  Color _statusColor(String status) {
+    switch (status) {
+      case 'Medical':
+        return AppTheme.emergencyCoral;
+      case 'Checked Out':
+        return AppTheme.textSecondary;
+      default:
+        return AppTheme.safeTeal;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final records = _filteredRecords;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Check-In History'),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: TextField(
+                controller: _searchController,
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(
+                  hintText: 'Search by name, zone, or bed...',
+                  prefixIcon: const Icon(Icons.search),
+                  suffixIcon: _searchController.text.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear),
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() {});
+                          },
+                        )
+                      : null,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(
+              height: 46,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                itemCount: _filters.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final filter = _filters[index];
+                  final selected = _selectedStatus == filter;
+                  return ChoiceChip(
+                    label: Text(filter),
+                    selected: selected,
+                    selectedColor: AppTheme.emergencyAmber.withValues(
+                      alpha: 0.28,
+                    ),
+                    onSelected: (_) {
+                      setState(() => _selectedStatus = filter);
+                    },
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: records.isEmpty
+                  ? const Center(
+                      child: Text(
+                        'No matching shelter records found.',
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: AppTheme.textSecondary,
+                        ),
+                      ),
+                    )
+                  : ListView.builder(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      itemCount: records.length,
+                      itemBuilder: (context, index) {
+                        final record = records[index];
+                        final badgeColor = _statusColor(record.status);
+                        return Card(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          child: ListTile(
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 8,
+                            ),
+                            leading: CircleAvatar(
+                              backgroundColor: AppTheme.primaryNavy.withValues(
+                                alpha: 0.1,
+                              ),
+                              child: Text(
+                                record.name[0],
+                                style: const TextStyle(
+                                  color: AppTheme.primaryNavy,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            title: Text(
+                              record.name,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            subtitle: Text(
+                              '${record.zone} • Bed ${record.bed} • Party of ${record.partySize}',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: AppTheme.textSecondary,
+                              ),
+                            ),
+                            trailing: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: badgeColor.withValues(alpha: 0.12),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Text(
+                                    record.status,
+                                    style: TextStyle(
+                                      color: badgeColor,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  record.timeAgo,
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    color: AppTheme.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

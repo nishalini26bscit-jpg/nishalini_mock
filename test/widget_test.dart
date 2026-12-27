@@ -6,6 +6,7 @@ import 'package:shelter_log/screens/check_out_screen.dart';
 import 'package:shelter_log/screens/current_status_screen.dart';
 import 'package:shelter_log/screens/dashboard_screen.dart';
 import 'package:shelter_log/screens/history_screen.dart';
+import 'package:shelter_log/screens/notifications_screen.dart';
 import 'package:shelter_log/screens/preparedness_screen.dart';
 import 'package:shelter_log/screens/profile_screen.dart';
 import 'package:shelter_log/screens/safety_checklist_screen.dart';
@@ -272,5 +273,14 @@ void main() {
     expect(find.text('User Profile'), findsOneWidget);
     expect(find.text('Alex Morgan'), findsNWidgets(2));
     expect(find.text('Save Profile'), findsOneWidget);
+  });
+
+  testWidgets('NotificationsScreen displays check-in, check-out, and safety alerts', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: NotificationsScreen()));
+
+    expect(find.text('Notifications'), findsOneWidget);
+    expect(find.text('Emergency Safety Alert'), findsOneWidget);
+    expect(find.text('New Check-In Recorded'), findsOneWidget);
+    expect(find.text('Occupant Checked Out'), findsOneWidget);
   });
 }

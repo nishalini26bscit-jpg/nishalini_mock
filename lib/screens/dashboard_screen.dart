@@ -4,6 +4,7 @@ import 'check_in_screen.dart';
 import 'check_out_screen.dart';
 import 'current_status_screen.dart';
 import 'history_screen.dart';
+import 'notifications_screen.dart';
 import 'preparedness_screen.dart';
 import 'profile_screen.dart';
 import 'safety_checklist_screen.dart';
@@ -71,12 +72,6 @@ class DashboardScreen extends StatelessWidget {
     ),
   ];
 
-  void _showActionMessage(BuildContext context, String label) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$label selected')),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     const totalCapacity = 100;
@@ -120,7 +115,13 @@ class DashboardScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.notifications_outlined),
             tooltip: 'Alerts',
-            onPressed: () => _showActionMessage(context, 'Alerts'),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const NotificationsScreen(),
+                ),
+              );
+            },
           ),
         ],
       ),

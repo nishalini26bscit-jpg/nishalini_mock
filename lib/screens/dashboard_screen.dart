@@ -6,6 +6,7 @@ import 'current_status_screen.dart';
 import 'history_screen.dart';
 import 'preparedness_screen.dart';
 import 'safety_checklist_screen.dart';
+import 'summary_report_screen.dart';
 
 class CheckInRecord {
   final String name;
@@ -91,6 +92,19 @@ class DashboardScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('ShelterLog Dashboard'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.summarize_outlined),
+            tooltip: 'Summary Report',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SummaryReportScreen(
+                    records: _recentCheckIns,
+                  ),
+                ),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.notifications_outlined),
             tooltip: 'Alerts',

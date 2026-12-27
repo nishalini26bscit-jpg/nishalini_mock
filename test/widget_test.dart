@@ -8,6 +8,7 @@ import 'package:shelter_log/screens/dashboard_screen.dart';
 import 'package:shelter_log/screens/history_screen.dart';
 import 'package:shelter_log/screens/preparedness_screen.dart';
 import 'package:shelter_log/screens/safety_checklist_screen.dart';
+import 'package:shelter_log/screens/summary_report_screen.dart';
 import 'package:shelter_log/screens/login_screen.dart';
 import 'package:shelter_log/screens/register_screen.dart';
 
@@ -241,5 +242,26 @@ void main() {
     expect(find.text('Water'), findsOneWidget);
     expect(find.text('Medicines'), findsOneWidget);
     expect(find.text('Important Documents'), findsOneWidget);
+  });
+
+  testWidgets('SummaryReportScreen displays occupancy overview and download button', (WidgetTester tester) async {
+    const sample = [
+      CheckInRecord(
+        name: 'Maria Gonzalez',
+        zone: 'Family Zone A',
+        bed: 'A-12',
+        partySize: 3,
+        timeAgo: '8m ago',
+        status: 'Checked In',
+      ),
+    ];
+
+    await tester.pumpWidget(
+      const MaterialApp(home: SummaryReportScreen(records: sample)),
+    );
+
+    expect(find.text('Summary Report'), findsOneWidget);
+    expect(find.text('Occupancy Overview'), findsOneWidget);
+    expect(find.text('Download Summary Report'), findsOneWidget);
   });
 }

@@ -4,6 +4,7 @@ import 'check_in_screen.dart';
 import 'check_out_screen.dart';
 import 'current_status_screen.dart';
 import 'history_screen.dart';
+import 'preparedness_screen.dart';
 
 class CheckInRecord {
   final String name;
@@ -243,9 +244,15 @@ class DashboardScreen extends StatelessWidget {
                 Expanded(
                   child: _QuickAccessCard(
                     icon: Icons.campaign_rounded,
-                    label: 'Alerts',
+                    label: 'Safety',
                     color: AppTheme.emergencyCoral,
-                    onTap: () => _showActionMessage(context, 'Emergency Alert'),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const PreparednessScreen(),
+                        ),
+                      );
+                    },
                   ),
                 ),
               ],

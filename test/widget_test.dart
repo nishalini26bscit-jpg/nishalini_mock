@@ -6,6 +6,7 @@ import 'package:shelter_log/screens/check_out_screen.dart';
 import 'package:shelter_log/screens/current_status_screen.dart';
 import 'package:shelter_log/screens/dashboard_screen.dart';
 import 'package:shelter_log/screens/history_screen.dart';
+import 'package:shelter_log/screens/preparedness_screen.dart';
 import 'package:shelter_log/screens/login_screen.dart';
 import 'package:shelter_log/screens/register_screen.dart';
 
@@ -199,5 +200,14 @@ void main() {
     await tester.tap(find.text('Pending (2)'));
     await tester.pumpAndSettle();
     expect(find.text('Priya Patel'), findsOneWidget);
+  });
+
+  testWidgets('PreparednessScreen displays emergency safety guidelines', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: PreparednessScreen()));
+
+    expect(find.text('Emergency Preparedness'), findsOneWidget);
+    expect(find.text('Safety First'), findsOneWidget);
+    expect(find.text('Fire & Evacuation'), findsOneWidget);
+    expect(find.text('Medical & First Aid'), findsOneWidget);
   });
 }

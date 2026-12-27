@@ -5,6 +5,7 @@ import 'check_out_screen.dart';
 import 'current_status_screen.dart';
 import 'history_screen.dart';
 import 'preparedness_screen.dart';
+import 'profile_screen.dart';
 import 'safety_checklist_screen.dart';
 import 'summary_report_screen.dart';
 
@@ -101,6 +102,17 @@ class DashboardScreen extends StatelessWidget {
                   builder: (_) => const SummaryReportScreen(
                     records: _recentCheckIns,
                   ),
+                ),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.person_outline_rounded),
+            tooltip: 'Profile',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ProfileScreen(),
                 ),
               );
             },

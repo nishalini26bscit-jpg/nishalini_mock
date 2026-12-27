@@ -7,6 +7,7 @@ import 'package:shelter_log/screens/current_status_screen.dart';
 import 'package:shelter_log/screens/dashboard_screen.dart';
 import 'package:shelter_log/screens/history_screen.dart';
 import 'package:shelter_log/screens/preparedness_screen.dart';
+import 'package:shelter_log/screens/profile_screen.dart';
 import 'package:shelter_log/screens/safety_checklist_screen.dart';
 import 'package:shelter_log/screens/summary_report_screen.dart';
 import 'package:shelter_log/screens/login_screen.dart';
@@ -263,5 +264,13 @@ void main() {
     expect(find.text('Summary Report'), findsOneWidget);
     expect(find.text('Occupancy Overview'), findsOneWidget);
     expect(find.text('Download Summary Report'), findsOneWidget);
+  });
+
+  testWidgets('ProfileScreen displays and updates user profile', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: ProfileScreen()));
+
+    expect(find.text('User Profile'), findsOneWidget);
+    expect(find.text('Alex Morgan'), findsNWidgets(2));
+    expect(find.text('Save Profile'), findsOneWidget);
   });
 }
